@@ -1,0 +1,97 @@
+USE [NWKPI];
+GO
+
+-- =============================================
+-- Create PlatformDataEditLog Table
+-- =============================================
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM sys.tables
+    WHERE name = 'PlatformDataEditLog'
+      AND schema_id = SCHEMA_ID('dbo')
+)
+BEGIN
+
+    CREATE TABLE [dbo].[PlatformDataEditLog]
+    (
+        [Id] BIGINT IDENTITY(1,1) NOT NULL,
+        [UserId] INT NOT NULL,
+        [PageId] TINYINT NOT NULL,
+        [Year] SMALLINT NOT NULL,
+        [Month] TINYINT NOT NULL,
+        [EditedAt] DATETIME2 NOT NULL,
+
+        -- Primary Key
+        CONSTRAINT [PK_PlatformDataEditLog]
+            PRIMARY KEY ([Id]),
+
+        -- Foreign Key: Page
+        CONSTRAINT [FK_PlatformDataEditLog_Page_PageId]
+            FOREIGN KEY ([PageId])
+            REFERENCES [dbo].[Page] ([PageId])
+            ON DELETE NO ACTION,
+
+        -- Foreign Key: Users
+        CONSTRAINT [FK_PlatformDataEditLog_Users_UserId]
+            FOREIGN KEY ([UserId])
+            REFERENCES [dbo].[Users] ([UserId])
+            ON DELETE NO ACTION
+    );
+
+    PRINT 'PlatformDataEditLog table created successfully.';
+
+END
+ELSE
+BEGIN
+    PRINT 'PlatformDataEditLog table already exists.';
+END;
+GO
+
+-- =============================================
+-- Create Index
+-- =============================================
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM sys.indexes
+    WHERE name =
+    'IX_PlatformDataEditLog_Year_PageId_UserId_Month_EditedAt'
+    AND object_id = OBJECT_ID('dbo.PlatformDataEditLog')
+)
+BEGIN
+
+    CREATE NONCLUSTERED INDEX
+    [IX_PlatformDataEditLog_Year_PageId_UserId_Month_EditedAt]
+
+    ON [dbo].[PlatformDataEditLog]
+    (
+        [Year],
+        [PageId],
+        [UserId],
+        [Month],
+        [EditedAt]
+    );
+
+    PRINT 'Index created successfully.';
+
+END
+ELSE
+BEGIN
+    PRINT 'Index already exists.';
+END;
+GO
+
+-- =============================================
+-- Verify Table
+-- =============================================
+
+SELECT
+    [Id],
+    [UserId],
+    [PageId],
+    [Year],
+    [Month],
+    [EditedAt]
+FROM [NWKPI].[dbo].[PlatformDataEditLog];
+GO

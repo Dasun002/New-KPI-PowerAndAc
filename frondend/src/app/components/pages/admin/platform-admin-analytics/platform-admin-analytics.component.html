@@ -1,0 +1,73 @@
+<main class="container-fluid py-4 platform-admin-analytics">
+  <header class="page-header">
+    <div>
+      <h1>Platform Admin Performance</h1>
+      <p>Monthly data updates by Platform Admin and assigned platform.</p>
+    </div>
+
+    <div class="filters">
+      <label class="filter-control">
+        <span>Year</span>
+        <select class="form-select" [(ngModel)]="selectedYear" (ngModelChange)="loadData()">
+          <option *ngFor="let year of years" [ngValue]="year">{{ year }}</option>
+        </select>
+      </label>
+      <label class="filter-control">
+        <span>Month</span>
+        <select class="form-select" [(ngModel)]="selectedMonth">
+          <option [ngValue]="null">All months</option>
+          <option *ngFor="let month of monthNames; let index = index" [ngValue]="index + 1">
+            {{ month }}
+          </option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <p class="history-note" *ngIf="historyNote">{{ historyNote }}</p>
+  <div class="status-legend" aria-label="Monthly submission status legend">
+    <span><i class="status-dot submitted" aria-hidden="true"></i> Submitted</span>
+    <span><i class="status-dot not-submitted" aria-hidden="true"></i> Not submitted</span>
+  </div>
+  <div class="alert alert-danger" role="alert" *ngIf="error">{{ error }}</div>
+  <div class="loading-message" *ngIf="loading" role="status">Loading monthly activity...</div>
+  <div class="empty-message" *ngIf="!loading && !error && rows.length === 0">
+    No Platform Admin assignments or monthly updates were found.
+  </div>
+
+  <div class="table-responsive" *ngIf="!loading && !error && rows.length > 0">
+    <table class="table table-bordered table-hover align-middle activity-table">
+      <thead>
+        <tr>
+          <th scope="col">Assigned Platform Admin</th>
+          <th scope="col">Service ID</th>
+          <th scope="col">Platform</th>
+          <th scope="col">Year</th>
+          <th scope="col" *ngFor="let month of visibleMonths">{{ month.label }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rows">
+          <th scope="row">{{ row.adminName }}</th>
+          <td>{{ row.serviceId }}</td>
+          <td>{{ row.platformName }}</td>
+          <td>{{ selectedYear }}</td>
+          <td class="month-status" *ngFor="let month of visibleMonths">
+            <ng-container *ngIf="row.months[month.value - 1] as status">
+              <span
+                class="status-dot"
+                [class.submitted]="status.submitted"
+                [class.not-submitted]="!status.submitted"
+                role="img"
+                [attr.aria-label]="status.submitted ? 'Submitted' : 'Not submitted'">
+              </span>
+              <span class="editor-name">
+                {{ status.submitted ? status.recordCount + ' saved rows' : 'No data' }}
+              </span>
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>

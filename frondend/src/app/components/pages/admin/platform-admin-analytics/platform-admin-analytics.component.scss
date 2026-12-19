@@ -1,0 +1,135 @@
+.platform-admin-analytics {
+  color: #233247;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #005eb8;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.page-header p {
+  margin: 0.4rem 0 0;
+  color: #637083;
+}
+
+.filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.filter-control {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.filter-control .form-select {
+  min-width: 110px;
+}
+
+.history-note,
+.loading-message,
+.empty-message {
+  padding: 0.85rem 1rem;
+  border-radius: 0.4rem;
+}
+
+.history-note {
+  color: #664d03;
+  background: #fff3cd;
+  border: 1px solid #ffecb5;
+}
+
+.status-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0 0 1rem;
+  color: #526174;
+  font-size: 0.9rem;
+}
+
+.status-legend .status-dot {
+  margin-left: 0.15rem;
+}
+
+.loading-message,
+.empty-message {
+  color: #526174;
+  background: #f3f6fa;
+}
+
+.activity-table {
+  min-width: 1500px;
+  margin: 0;
+}
+
+.activity-table thead th {
+  color: #fff;
+  background: #087c91;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.activity-table tbody th,
+.activity-table tbody td {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.activity-table tbody th:first-child,
+.activity-table tbody td:nth-child(3) {
+  text-align: left;
+}
+
+.month-status {
+  min-width: 125px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.status-dot.submitted {
+  background: #1b9b57;
+}
+
+.status-dot.not-submitted {
+  background: #dc3545;
+}
+
+.editor-name {
+  display: block;
+  max-width: 110px;
+  margin: 0 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+@media (max-width: 700px) {
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filters {
+    width: 100%;
+  }
+}
